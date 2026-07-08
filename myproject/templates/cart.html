@@ -1,0 +1,48 @@
+ {% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="row py-2">
+    <div class="col-sm-12 text-center">
+    <div class="fs-3">Our<b class="text-mycolor1">Product</b> </div>
+<span> quam maiores sint a quos ducimus. </span>
+<hr class="w-25 mx-auto"/>
+  </div>
+  <div class="col-sm-10 mx-auto">
+    <div class="row">
+        <div class="col-sm-10 mx-auto">
+             <div class="card mb-3 mx-auto shadow-lg">
+  <div class="row g-0">
+    <div class="col-md-3">
+      <img src="{% static 'images/103.avif' %}" class="img-fluid rounded-start cartimg" alt="...">
+    </div>
+    <div class="col-md-9">
+      <div class="card-body">
+        <table style="width: 100%; margin-top: 10px; " cellpadding="10">
+            <tr>
+                <th>Name</th>
+                <th>Unit</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Added Date</th>
+                <th>Cancel</th>
+            </tr>
+            <tr>
+                <td><b>Makhana</b></td>
+                <td>250g</td>
+                <td>240</td>
+                <td>5</td>
+                <td>1200/-</td>
+                <td>01/08/2025</td>
+                <td><a class="btn bg-mycolor1">Remove<i class="fa-solid fa-delete"></i></a></td>
+            </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

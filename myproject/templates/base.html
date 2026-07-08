@@ -1,0 +1,346 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- <link  href="{% static 'css/all.css' %}" rel="stylesheet"> -->
+<link  href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+    .bg-mycolor1
+    {
+        background: #64DD17;
+    }
+    .bg-mycolor2
+    {
+        background: #f8cb46;
+    }
+    .text-mycolor1
+    {
+        color:#64DD17;
+    }
+    .text-mycolor2
+    {
+        color:  #f8cb46;
+    }
+    .ic
+    {
+        color:  #64DD17;
+        height: 28px;
+        width: 28px;
+        text-align: center;
+        line-height: 28px;
+        border: 1px solid black;
+         transition: 1s;
+    }
+    .ic:hover
+    {
+        transform: translateY(-5px);
+        transition: 1s;
+        background: gray;
+        color: white;
+        border-radius: 5px;
+
+    }
+    #menu
+    {
+        background: transparent !important;
+    }
+    #menu ul li a
+    {
+        color: white !important;
+    }
+    .slider
+    {
+      min-height: 450px;
+      background: url("{% static 'images/A1 (28).jpg'%}");
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .aboutcontent
+    {
+      font-size: 18px;
+    }
+    .im
+    {
+      height: 230px; 
+
+    }
+    .imgpic
+    {
+      height: 300px;
+      transition: 2s;
+      width: 100%;
+    }
+    .imgpic:hover
+    {
+      transform: scale(1.1);
+      transition: 2s;
+    }
+    .ufooter
+    {
+      min-height: 250px;
+      background: black;
+    }
+    .bfooter
+    {
+      height: 50px;
+      background: black;
+    }
+    .imgteam
+    {
+      height: 300px;
+    }
+    .imgabout
+    {
+      height: 250px;
+    }
+    .catic
+    {
+      height: 60px;
+      width: 60px;
+      font-size: 30px;
+      border: 1px solid black;
+      border-radius: 7px;
+      line-height: 60px;
+      transition: 2s;
+    }
+    .catic:hover
+    {
+      background: gray;
+      color: white;
+      transition: 2s;
+    }
+    .catimg
+    {
+      height: 180px;
+      
+    }
+    .popularcat
+    {
+      border: 0px;
+      
+    }
+    .popularcat:hover
+    {
+      transform: scale(1.09);
+      transition: 2s;
+    }
+    .txt
+    {
+      height: 50px;
+      margin-bottom: 4%;
+      background: transparent !important;
+      border-bottom: 2px groove white !important;
+
+    }
+    .ta
+    {
+      height: 50px;
+      margin-bottom: 4%;
+      background: transparent !important;
+      border-bottom: 2px groove white !important;
+
+    }
+    ::placeholder
+    {
+      color: gray !important;
+    }
+    .btn1
+    {
+      height: 50px !important;
+      color: white !important;
+    }
+    .login
+    {
+     background: rgba(0,0,0,.6);
+     background: blur(5px);
+    }
+    .profileimg
+    {
+      border-radius: 50px;
+      height: 150px;
+      width: 150px;
+      background-color: #f3f3f3;
+      border: 1px solid black;
+    }
+    .username
+    {
+      margin-top: 85px;
+    }
+    .serviceic
+    {
+      height: 45px;
+      width: 45px;
+      font-size: 30px;
+      line-height: 45px;
+      color: #64DD17;
+      padding-left: 10px;
+    }
+    .cartimg
+    {
+      height: 185px;
+    }
+</style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!--Start header-->
+        <div class="row header">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-10 py-4">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <div class="fs-2 text-mycolor2 "><b>blink</b><b class="text-mycolor1">it</b></div>
+                    </div>
+                    <div class="col-sm-2">
+                        <i class="fa-solid fa-envelope-open-text ic"></i>
+                        <b>MailUs</b>
+                        Monu@13gmail.com
+                    </div>
+                    <div class="col-sm-2 ">
+                        <i class="fa-solid fa-phone-volume ic"></i>
+                        <b>Call Us</b>
+                        +919839197697
+                    </div>
+                    <div class="col-sm-3 pt-3">
+                        <i class="fa-brands fa-square-facebook  ic"></i>
+                        <i class="fa-brands fa-twitter  ic"></i>
+                        <i class="fa-brands fa-youtube  ic"></i>
+                        <i class="fa-brands fa-linkedin ic"></i>
+                    </div>
+                    <div class="col-sm-2 pt-2">
+                      
+                      <a href="/cart/" class="btn bg-mycolor1 text-light" style="position:relative">
+                        <span class="position-absolute top-0 start-100 translate-middle bg-mycolor2 badge">5</span>
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Cart
+                      </a>
+                      {% if request.session.email %}
+                      <img src="../{{request.session.userpic}}" class="img-thumbnail rounded-circle"  style="height: 40px; width: 40px;">
+                      {{request.session.name}}
+                      {{request.session.Picture}}
+                       {{request.session.email}}
+                      {% else %}
+                       <img src="{% static 'images/kajal.png' %}" class="img-thumbnail rounded-circle"  style="height: 40px; width: 40px;">
+                      <b>guset@gmail.com</b>
+                      {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-1"></div>
+        </div>
+        <!--End header-->
+        <!--Start Menu-->
+        <div class="row menu bg-mycolor1">
+        <div class="col-sm-8 mx-auto">
+            <nav class="navbar navbar-expand-lg bg-body-tertiary" id="menu">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/home/"><i class="fa-solid fa-house"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/product/"><i class="fa-solid fa-cart-shopping"></i> Products</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/category/"><i class="fa-solid fa-list"></i> Category</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/registration/"><i class="fa-solid fa-address-card"></i> Registration</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact/"><i class="fa-solid fa-question"></i> Help & Support</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/orders/"><i class="fa-solid fa-cart-shopping"></i> My Orders</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/profile/"><i class="fa-solid fa-user-tie"></i> My Profile</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/gallery/"><i class="fa-regular fa-image"></i> Picture Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/login/"><i class="fa-solid fa-users"></i> Login</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="/logout/"><i class="fa-solid fa-users"></i> Logout</a>
+        </li>
+        
+        <!--  
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Gallary
+          </a>
+                  <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Action</a></li>
+            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Something else here</a></li>
+          </ul>-->
+      </ul>
+    </div>
+  </div>
+</nav>
+        </div>
+        </div>
+          <!--End Menu-->
+<div class="row ">
+  <div class="col-sm-12" style="min-height: 500px;">
+
+        {% block content %}
+
+
+        {% endblock %}
+  </div>
+</div>
+
+       
+        <div class="row ufooter">
+          <div class="col-sm-10">
+            <div class="row p-4">
+              <div class="col-sm-3 text-light ps-3">
+                <h5>About Website</h5>
+                <p style="font-size: 12px;">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sit atque iure dolore id omnis dolorem minima eum reprehenderit facilis, fugiat aperiam esse voluptatibus autem distinctio perferendis provident sint dolores doloremque.</p>
+              </div>
+              <div class="col-sm-3 text-light ps-5">
+                <p><i class="fa-solid fa-arrow-right"></i> Home</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Aboutus</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Our Team</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Our Services</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Contact Us</p>
+              </div>
+               <div class="col-sm-3 text-light ps-5">
+                <p><i class="fa-solid fa-arrow-right"></i> Home</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Aboutus</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Our Team</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Our Services</p>
+                <p><i class="fa-solid fa-arrow-right"></i> Contact Us</p>
+              </div>
+              <div class="col-sm-3 text-light">
+                <h5>Get in Touch </h5>
+                <p><i class="fa-solid fa-location-dot"></i> Sec 5 Vikash Nagar, Tedhi puliya, Ring Road, Lucknow 226022</p>
+                <p><i class="fa-solid fa-phone"></i> +91-9532687209</p>
+                <p><i class="fa-solid fa-phone"></i> +91-9839197697</p>
+                <p>
+                        <i class="fa-brands fa-square-facebook  ic"></i>
+                        <i class="fa-brands fa-twitter  ic"></i>
+                        <i class="fa-brands fa-youtube  ic"></i>
+                        <i class="fa-brands fa-linkedin ic"></i>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row bfooter text-light text-center">
+          <span style="line-height: 50px;">Developed  by Monu &copy; <a href="https:/www.techpile.in" target="_blank">Techpile Technology</a> </span>
+        </div>
+    </div>
+   
+    <script src="{% static 'js/bootstrap.bundle.js'%}"></script>
+</body>
+</html>

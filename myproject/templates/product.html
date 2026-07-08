@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="row">
+    <div class="col-sm-12 text-center">
+    <div class="fs-2">Our Latest<b class="text-mycolor">product</b></div>
+<span>Lorem ipsum dolor sit amet consectetur adipisicing  piciatis nesciunt?</span>
+<hr class="w-25 mx-auto">
+  </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <ul class="list-group">
+            <li class="list-group-item bg-mycolor1 text-light">Our Top Categories</li>
+            {% for r in categories %}
+            <li class="list-group-item ">
+                <img src="../{{r.picture}}" style="height: 60px; width: 60px;" class="img-thumbnail rounded-circle">
+                <b>{{r.title}}</b>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="col-md-9">
+        <div class="row">
+      {% for r in products %}
+  <!-- start product card -->
+   <div class="col-sm-2 p-1">
+    <div class="card shadow-lg p-1 my-2">
+      <span class="position-absolute top-0  rounded-pill start-50 translate-middle shadow-lg badge bg-mycolor2">
+        <span class="text-light fw-bold  ">
+          <i class="fa-solid fa-indian-rupee-sign"></i> 
+          {{r.discounted_price}}</span>
+      </span>
+      <img src="../{{r.picture}}" class="card-img-top">
+      <p class="card-body">
+        <b>{{r.title}}</b><br>
+        <span>
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+          <span class="text-danger"><s>{{r.price}}</s></span> <span class="fw-bold">{{r.weight}}</span>
+        </span>
+        <div class="mx-auto">
+        <div class="input-group">
+          <span class="input-group-text fs-4 text-center" style="width: 35px !important; height: 35px; " id="btnm" onclick="funm()">-</span>
+          <input type="text" id="txtcart" value="0" readonly class="border border-1 text-center form-control" style="width: 65px !important; height: 35px;">
+          <span class="input-group-text fs-4 text-center" style="width: 35px !important; height: 35px;" id="btnp" onclick="funp()">+</span>
+        </div>
+        
+        
+        <input type="submit" value="ADD" class="btn btn-sm btn-success w-50 float-end d-block mt-2">
+        </div>
+      </p>
+    </div>
+
+   </div>
+  <!-- end product card -->
+   {% endfor %}
+   </div>
+    </div>
+</div>
+
+
+{% endblock %
